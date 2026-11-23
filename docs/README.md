@@ -52,7 +52,13 @@ The CV uses Palatino, a left-aligned header, consistent institution/date columns
 and light section rules. Locations sit beside university names, separate from
 advisor details. Publication entries put title, authors, and venue on
 separate lines. Full author lists and their original order are retained; only
-Jiahao's name is bold within each citation. Publications are grouped as Conference, Journal, Workshop, and Preprint, in that order. At the author's
+Jiahao's name is bold within each citation. Publications are grouped as Conference,
+Journal, Workshop, and Preprint, in that order. Labels use C, J, W, and P with a
+separate number sequence for each category, highest number first, following
+[Adam Coscia's CV](https://adamcoscia.com/cv/). The current labels are C2 (SVS),
+C1 (Drag, Infer, Reproject), J1 (belief elicitation), W1 (CanvasObs), and P1
+(Overcoming Prior Barriers). Keep labels consistent across the homepage, HTML CV,
+and LaTeX source; assign each new paper the next number in its category. At the author's
 request, SVS appears once under Conference as an IEEE VIS 2026 full paper,
 with a note that it will appear in IEEE TVCG. This reflects the
 [IEEE VIS publication policy](https://lisa.ieeevis.org/year/2026/info/call-participation/call-for-participation/),

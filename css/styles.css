@@ -240,6 +240,7 @@ h1,
 h2,
 h3,
 h4,
+h5,
 p {
   text-wrap: pretty;
 }
@@ -247,7 +248,8 @@ p {
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5 {
   margin-top: 0;
   font-family: "Newsreader", Georgia, "Times New Roman", serif;
   font-optical-sizing: auto;
@@ -409,7 +411,8 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
-.publications-layout {
+.publications-layout,
+.publication-categories {
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(1.75rem, 3vw, 2.5rem);
@@ -419,7 +422,14 @@ h3 {
   align-self: start;
 }
 
-.publication-group > h3 {
+.publication-year {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.publication-group > h4 {
   margin-bottom: 0.75rem;
   font-family: inherit;
   font-size: 1.25rem;
@@ -503,7 +513,7 @@ h3 {
   }
 }
 
-.publication-item h4 {
+.publication-item h5 {
   max-width: none;
   margin-bottom: 0.6rem;
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
@@ -866,8 +876,10 @@ nav a[aria-current="page"]::after {
 }
 
 .cv-publications li::marker {
+  content: attr(data-label) " ";
   color: var(--muted);
   font-size: 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .cv-publications .cv-paper-title {
@@ -947,7 +959,8 @@ nav a[aria-current="page"]::after {
     grid-template-columns: 1fr;
   }
 
-  .publications-layout {
+  .publications-layout,
+  .publication-categories {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
