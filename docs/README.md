@@ -124,11 +124,10 @@ website's existing download link. The command updates the local file only; it
 does not commit, push, or deploy anything. Commit the source and published PDF
 together when the content is ready.
 
-The readable HTML CV lives in `../cv/index.html` and is served at `/cv/`.
-The homepage's CV icon opens this page; its PDF download
-keeps the original `/docs/Resume_Jiahao.pdf` address. Update the HTML and LaTeX
-versions together when changing content. They deliberately share no build
-dependency, so the personal website remains a static HTML/CSS site.
+The homepage's CV link opens `/docs/Resume_Jiahao.pdf` directly.
+The HTML CV in `../cv/index.html` remains available at `/cv/` for existing links.
+Update the HTML and LaTeX versions together when changing content.
+The website stays static and does not depend on the LaTeX build.
 
 The PDF uses two teaching columns to retain its one-page layout. The HTML
 version uses the website's existing fonts and colors and stacks dates and
