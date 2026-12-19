@@ -1,10 +1,10 @@
 # Editing the CV
 
-`cv.tex` is the editable, standalone LaTeX source for the academic CV, updated in
-November 2026. It contains research interests, education, publications,
-honors and recognition, and teaching. The original resume supplied the degree
-dates and teaching history.
-Research Experience and Technical Skills were removed at the author's request.
+`cv.tex` is the editable LaTeX source for the two-page academic CV, updated in
+December 2026. Page one covers research interests, education, professional
+experience, and conference papers. Page two lists the remaining publications,
+honors, academic service, and teaching.
+The original resume supplied the degree start dates and teaching history.
 The author confirmed that Rebecca Faust now advises the PhD alongside Chris North.
 Both are listed under "Advisors" at the author's request.
 The author confirmed serving as a TA for Chris North's CS 5764: Information
@@ -23,7 +23,7 @@ without clicking links; it omits PDF and slide links and their icons.
 - The website and `../../DC_2026VIS/main.tex` in the neighboring project establish
   the current PhD focus: human-AI co-reasoning in shared 2D workspaces.
 - [CanvasObs on arXiv](https://arxiv.org/abs/2610.27176) supplies the title,
-  author order, and VISxGenAI 2026 workshop venue, co-located with IEEE VIS.
+  author order, and VISxGenAI 2026 workshop venue.
 - [SVS on arXiv](https://arxiv.org/abs/2607.28853) and its camera-ready source in
   the neighboring `SVS_2026VIS` project support the full-paper citation.
 - [CriterionSI on arXiv](https://arxiv.org/abs/2606.28517) and the
@@ -39,12 +39,11 @@ without clicking links; it omits PDF and slide links and their icons.
   Jiahao Xu's affiliation as Virginia Tech, alongside Chris North and the
   collaborators named in the local Amazon proposal. It is not listed as accepted.
 
-The original resume listed Virginia Tech research in September 2022-May 2023;
-that historical appointment needs clarification if research experience is
-restored. No candidacy milestone, graduation
-date, new teaching appointment, service, award, grant award, or completed talk
-has been inferred from a draft, proposal, presentation deck, or folder name.
-The presentation notes above are based on the author's confirmation.
+The author confirmed the Virginia Tech graduate research assistantship from
+2023 to the present and the Tufts graduate researcher role from summer 2022
+through spring 2023. These dates supersede the overlapping dates in the old
+resume. The expected PhD year is 2028. The author confirmed conference reviewing
+for CHI 2027, IEEE VIS 2026 and 2025, and EuroVis 2025.
 
 ## Layout and publication style
 
@@ -129,6 +128,6 @@ The HTML CV in `../cv/index.html` remains available at `/cv/` for existing links
 Update the HTML and LaTeX versions together when changing content.
 The website stays static and does not depend on the LaTeX build.
 
-The PDF uses two teaching columns to retain its one-page layout. The HTML
-version uses the website's existing fonts and colors and stacks dates and
-roles on narrow screens.
+The PDF breaks after the conference papers and uses two teaching columns.
+Check both pages after changes. The HTML version uses the website's fonts
+and colors and stacks dates and roles on narrow screens.

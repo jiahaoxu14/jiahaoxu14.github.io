@@ -6,7 +6,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{mathpazo}
 \usepackage{microtype}
-\usepackage[margin=0.75in,top=0.55in,bottom=0.55in]{geometry}
+\usepackage[margin=0.8in,top=0.72in,bottom=0.85in]{geometry}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{titlesec}
@@ -25,12 +25,21 @@
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{0pt}
 \setlength{\emergencystretch}{1em}
-\setlength{\footskip}{23pt}
+\setlength{\footskip}{28pt}
+\linespread{1.16}
 \raggedright
-\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{1pt}{\color{rulegray}\titlerule[0.3pt]}]
-\titlespacing*{\section}{0pt}{7pt}{4pt}
-\setlist[enumerate]{leftmargin=1.65em,label={},
-  font=\small\color{secondary},labelsep=0.5em,topsep=2pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\titleformat{\section}{\Large\bfseries}{}{0pt}{}[\vspace{2pt}{\color{rulegray}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{21pt}{10pt}
+\setlist[enumerate]{leftmargin=1.9em,label={},
+  font=\color{secondary},labelsep=0.6em,topsep=4pt,itemsep=6pt,parsep=0pt}
+
+\newcommand{\datedline}[2]{%
+  #1\hfill{\small\color{secondary}\mbox{#2}}\par
+}
+\newcommand{\researchrole}[3]{%
+  \datedline{\textbf{#1}\enspace\textperiodcentered\enspace #2}{#3}%
+}
 
 % Institution and location share a heading, with dates aligned right.
 \newcommand{\cventry}[4]{%
@@ -42,7 +51,7 @@
 
 \begin{document}
 
-{\fontsize{27}{30}\selectfont\bfseries Jiahao Xu}\hfill
+{\fontsize{30}{33}\selectfont\bfseries Jiahao Xu}\hfill
 {\small\color{secondary} Curriculum Vitae}\par
 \vspace{5pt}
 PhD Student, Computer Science \textbar{} Virginia Tech\par
@@ -55,25 +64,30 @@ PhD Student, Computer Science \textbar{} Virginia Tech\par
 \section*{Research Interests}
 My research spans \textbf{visualization}, \textbf{human--AI interaction}, and
 \textbf{interactive AI systems}.\par
-\vspace{3pt}
+\vspace{5pt}
 I study how people use visualizations and spatial interaction to understand,
 evaluate, and collaborate~with~AI. I also explore how AI agents interpret and
 act in shared visual workspaces.
 
 \section*{Education}
 \cventry{Virginia Tech}{Blacksburg, VA}
-  {PhD in Computer Science \& Applications}{Aug. 2023 -- present}
+  {PhD in Computer Science \& Applications (expected 2028)}{Aug. 2023 -- present}
 {\small Advisors: Chris North and Rebecca Faust}\par
-\vspace{4pt}
+\vspace{9pt}
 
 \cventry{Tufts University}{Medford, MA}
   {MS in Computer Science}{Jan. 2021 -- May 2023}
 {\small Advisor: Remco Chang}\par
-\vspace{4pt}
+\vspace{9pt}
 
 \cventry{Chang'an University}{Xi'an, China}
   {BE in Computer Science and Technology}{Sept. 2016 -- June 2020}
 {\small Exchange study, University of California, Irvine \hfill Apr. -- Oct. 2019}
+
+\section*{Professional Experience}
+\researchrole{Virginia Tech}{Graduate Research Assistant}{2023 -- present}
+\vspace{9pt}
+\researchrole{Tufts University}{Graduate Researcher}{Summer 2022 -- Spring 2023}
 
 \section*{Publications}
 {\small\bfseries Conference\par}
@@ -90,6 +104,8 @@ act in shared visual workspaces.
     {\small \textit{IEEE VIS}, 2026. Short paper.\par}
 \end{enumerate}
 
+\newpage
+\section*{Publications {\small\mdseries\color{secondary}(continued)}}
 {\small\bfseries Journal\par}
 \begin{enumerate}
   \item[J1] The Effects of Belief
@@ -120,9 +136,16 @@ act in shared visual workspaces.
 \end{enumerate}
 
 \section*{Honors \& Recognition}
-Selected participant, IEEE VIS Doctoral Colloquium \hfill 2026\par
-\vspace{3pt}
-Sanghani Center Student Spotlight, Virginia Tech \hfill Nov. 2026\par
+\datedline{Selected participant, IEEE VIS Doctoral Colloquium}{2026}
+\vspace{4pt}
+\datedline{Sanghani Center Student Spotlight, Virginia Tech}{Nov. 2026}
+
+\section*{Academic Service}
+\textbf{Conference Reviewer}\par
+\vspace{4pt}
+\datedline{ACM Conference on Human Factors in Computing Systems (CHI)}{2027}
+\datedline{IEEE VIS (Visualization and Visual Analytics)}{2026, 2025}
+\datedline{Eurographics Conference on Visualization (EuroVis)}{2025}
 
 \section*{Teaching Experience}
 \begin{minipage}[t]{0.48\linewidth}

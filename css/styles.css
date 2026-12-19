@@ -533,6 +533,35 @@ time,
   margin-top: 0.35rem;
 }
 
+.cv-service {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.45rem 0 0;
+  text-wrap: pretty;
+}
+
+.cv-role {
+  display: block;
+}
+
+.cv-entry > .cv-meta {
+  text-wrap: balance;
+}
+
+@media (width > 36rem) {
+  .cv-role {
+    display: inline-block;
+  }
+
+  .cv-role::before {
+    content: "· ";
+  }
+}
+
+.cv-service dd {
+  margin: 0;
+}
+
 .cv-courses {
   margin-left: 1.25rem;
 }
