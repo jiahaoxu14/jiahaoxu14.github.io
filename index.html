@@ -10,12 +10,18 @@
     <title>Jiahao Xu — Visualization &amp; Human-AI Interaction</title>
     <link rel="canonical" href="https://jiahaox.com/">
     <link rel="icon" href="/images/icon.png">
-    <link rel="stylesheet" href="/css/styles.css?v=20261218-labels">
-    <script src="/js/main.js?v=20261218-social" defer></script>
+    <link rel="stylesheet" href="/css/styles.css?v=20261222-fade">
+    <script src="/js/main.js?v=20261222-fade" defer></script>
   </head>
   <body class="home">
     <a class="skip-link" href="#publications">Skip to publications</a>
     <main class="page" id="main-content">
+      <nav class="section-nav" aria-label="On this page">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#honors">Honors</a>
+      </nav>
+
       <header class="profile" id="about">
         <h1>Jiahao Xu</h1>
         <p>PhD student in <span class="nowrap">Computer Science</span> <span class="nowrap">at Virginia Tech</span></p>
@@ -45,17 +51,40 @@
         </p>
       </div>
 
-      <div class="terrain" aria-hidden="true">
-        <object type="image/svg+xml" data="/images/blacksburg-strip.svg" tabindex="-1"></object>
-        <span>
-          <object type="image/svg+xml" data="/images/blacksburg-left.svg" tabindex="-1"></object>
-          37°13′48″&nbsp;N 80°25′04″&nbsp;W
-        </span>
-        <span>
-          <object type="image/svg+xml" data="/images/blacksburg-right.svg" tabindex="-1"></object>
-          Blacksburg / Virginia
-        </span>
-      </div>
+      <aside class="places" aria-label="Places I’ve lived">
+        <ol role="list">
+          <li data-transport="train">
+            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yellow-crane-tower"/></svg>
+            <div>Wuhan<small>, China</small> <span>1998–2016</span></div>
+          </li>
+          <li data-transport="train">
+            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#city-wall"/></svg>
+            <div>Xi’an<small>, China</small> <span>2016–2020</span></div>
+          </li>
+          <li data-transport="plane">
+            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yangtze-bridge"/></svg>
+            <div>Wuhan<small>, China</small> <span>2020–2021</span></div>
+          </li>
+          <li data-transport="plane">
+            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#boston-skyline"/></svg>
+            <div>Boston<small>, USA</small> <span>2021–2023</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#burruss-hall"/></svg>
+            <div>Blacksburg<small>, USA</small> <span>2023–present</span></div>
+          </li>
+        </ol>
+        <svg class="journey" viewBox="0 0 64 120" aria-hidden="true">
+          <g class="rail">
+            <path d="M29 0V120M35 0V120"/>
+            <path d="M32 0V120" stroke-width="12" stroke-dasharray="1 5"/>
+          </g>
+          <path class="flight" d="M32 0C-8 36 72 84 32 120"/>
+          <circle class="departure" cx="32" cy="0" r="3"/>
+          <circle class="arrival" cx="32" cy="120" r="3"/>
+          <use class="vehicle"/>
+        </svg>
+      </aside>
 
       <section id="publications" aria-labelledby="publications-title">
         <h2 id="publications-title">Publications</h2>

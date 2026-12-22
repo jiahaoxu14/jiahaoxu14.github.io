@@ -98,7 +98,7 @@ button:hover {
 
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 1rem;
   left: var(--gutter);
   background: var(--paper);
@@ -132,7 +132,43 @@ button:hover {
 }
 
 .home .page {
-  padding-top: clamp(2.5rem, 8vw, 5.5rem);
+  padding-top: 0;
+}
+
+.section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: clamp(1rem, 5vw, 2.25rem);
+  margin-bottom: 1.5rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.section-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  text-decoration: none;
+}
+
+.section-nav a[aria-current] {
+  color: var(--accent);
+  box-shadow: 0 1px currentColor;
+}
+
+#about {
+  scroll-margin-top: 3.5rem;
+}
+
+@media (width < 66rem) {
+  .home section {
+    scroll-margin-top: 3rem;
+  }
 }
 
 .home h2 {
@@ -234,97 +270,217 @@ section {
   margin-top: var(--section-gap);
 }
 
-/* The same Blacksburg elevation data runs across the page on narrow screens. */
-.terrain {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
+.places {
+  --stop-gap: 4.5rem;
+  --sun: #ba513b;
   margin: var(--section-gap) auto 0;
-  max-width: 40rem;
-  padding-top: clamp(4rem, 18vw, 7rem);
-  color: var(--muted);
-  font: clamp(0.5625rem, 2.6vw, 0.6875rem)/1.4 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
-/* Keep pointer events and touch scrolling in the page, outside the SVG document. */
-.terrain object {
+.places ol {
+  display: grid;
+  grid-auto-rows: 1fr;
+  justify-items: center;
+  gap: var(--stop-gap);
+  list-style: none;
+}
+
+.places li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: min(100%, 15rem);
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.places li > svg:not(.journey) {
+  display: block;
+  width: 42%;
+  fill: var(--paper);
+  stroke: #57554f;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--sun);
+}
+
+.places small {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+
+.places span {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font: 0.75rem/1.5 var(--mono);
+  white-space: nowrap;
+}
+
+/* Keep the entire trip in the gap below the departure city. */
+.journey {
+  --inset: 0.625rem;
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: calc(100% + var(--inset));
+  left: 50%;
+  transform: translateX(-50%);
+  height: calc(var(--stop-gap) - 2 * var(--inset));
+  width: auto;
+  overflow: visible;
+  color: var(--sun);
   pointer-events: none;
 }
 
-.terrain > object {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: calc(100% - 1.5rem);
+.journey.active {
+  visibility: visible;
+  opacity: 1;
 }
 
-.terrain span object {
+.rail,
+.flight {
+  fill: none;
+  stroke: #aca597;
+}
+
+.flight {
+  stroke: currentColor;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+[data-transport="train"] .flight,
+[data-transport="plane"] .rail {
   display: none;
 }
 
-@media (min-width: 76rem) {
-  .terrain {
+.journey circle {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.journey .departure,
+.journey.arrived .arrival {
+  fill: currentColor;
+}
+
+.places li:has(.journey.active.arrived) + li {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey {
+    transition: opacity 950ms ease-in-out, visibility 950ms;
+  }
+
+  .journey.active {
+    transition: opacity 120ms ease-out;
+  }
+}
+
+@media (hover: hover) {
+  .places li:hover {
+    --sun-offset: -6px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .places li {
+    --sun-duration: 1100ms;
+  }
+
+  .places li:hover {
+    --sun-duration: 800ms;
+  }
+
+  .journey.arrived .arrival {
+    animation: arrive 420ms ease-out;
+  }
+}
+
+@keyframes arrive {
+  40% {
+    r: 5px;
+  }
+}
+
+@media (min-width: 58rem) {
+  .home .page {
+    --side-space: max(11rem, (100% - var(--page-width)) / 2);
+    width: clamp(44rem, 100% - 22rem, var(--page-width));
+    margin-right: var(--side-space);
+  }
+
+  .places {
+    --stop-gap: clamp(6.25rem, 8vw, 7rem);
     position: absolute;
-    inset: 0 0 auto;
-    align-items: flex-start;
-    max-width: none;
+    top: 5.5rem;
+    left: calc(100% - var(--side-space));
+    width: min(var(--side-space), 20rem);
     margin: 0;
-    padding: 0;
-    pointer-events: none;
-    font-size: clamp(0.625rem, 0.68vw, 0.75rem);
-  }
-
-  .terrain > object {
-    display: none;
-  }
-
-  .terrain span {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: min((100% - var(--page-width)) / 2 - clamp(1rem, 10vw - 7rem, 3rem), 24rem);
-    overflow: clip;
-    pointer-events: auto;
     text-align: center;
-    text-wrap: balance;
   }
 
-  .terrain span object {
+  .places li {
     display: block;
-    order: -2;
-    align-self: flex-end;
-    width: max(100%, 10rem);
-    aspect-ratio: 282 / 548;
-    min-height: 20rem;
-    max-height: 42rem;
+    width: clamp(7.25rem, 100% - 3.5rem, 9rem);
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
   }
 
-  .terrain span:last-child {
-    margin-top: clamp(21rem, 24.7vw, 30rem);
-  }
-
-  .terrain span:last-child object {
-    align-self: flex-start;
-    aspect-ratio: 282 / 470;
-  }
-
-  .terrain span::after {
-    content: "";
-    order: -1;
-    width: 70%;
-    height: 0.5rem;
-    margin: 1.5rem 0 0.75rem;
-    background:
-      repeating-linear-gradient(90deg, #949696 0 1px, transparent 1px 20%),
-      repeating-linear-gradient(90deg, #b5b6b6 0 1px, transparent 1px 4%) center / 100% 2px no-repeat;
-    border-right: 1px solid #949696;
+  .places li > svg:not(.journey) {
+    width: 100%;
+    margin-bottom: 0.5rem;
   }
 
   #publications {
     margin-top: 4.75rem;
+  }
+}
+
+@media (min-width: 66rem) {
+  .home .page {
+    padding-top: 5.5rem;
+  }
+
+  .section-nav {
+    position: fixed;
+    top: 5.5rem;
+    right: calc(100% - var(--side-space));
+    width: min(var(--side-space), 20rem);
+    display: grid;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-right: 2.75rem;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+
+  .section-nav a {
+    min-height: 2.75rem;
+    gap: 0.625rem;
+  }
+
+  .section-nav a[aria-current] {
+    box-shadow: none;
+  }
+
+  .section-nav a::before {
+    content: "";
+    width: 1.375rem;
+    height: 1px;
+    background: var(--line);
+    transform: scaleX(0.45);
+    transform-origin: right;
+  }
+
+  .section-nav a:is([aria-current], :hover, :focus-visible)::before {
+    background: currentColor;
+    transform: scaleX(1);
   }
 }
 
@@ -661,7 +817,8 @@ time,
   }
 
   .skip-link,
-  .terrain,
+  .section-nav,
+  .places,
   .page-footer,
   .cv-download,
   .cv-page > nav {
