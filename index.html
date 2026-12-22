@@ -10,18 +10,19 @@
     <title>Jiahao Xu — Visualization &amp; Human-AI Interaction</title>
     <link rel="canonical" href="https://jiahaox.com/">
     <link rel="icon" href="/images/icon.png">
-    <link rel="stylesheet" href="/css/styles.css?v=20261222-fade">
-    <script src="/js/main.js?v=20261222-fade" defer></script>
+    <link rel="stylesheet" href="/css/styles.css?v=20261222-pins">
+    <script src="/js/main.js?v=20261222-pins" defer></script>
   </head>
   <body class="home">
     <a class="skip-link" href="#publications">Skip to publications</a>
     <main class="page" id="main-content">
-      <nav class="section-nav" aria-label="On this page">
-        <a href="#about" aria-current="location">About</a>
+      <nav class="site-nav" aria-label="On this page">
+        <a href="#about">About</a>
         <a href="#publications">Publications</a>
+        <a href="#activities">Activities</a>
         <a href="#honors">Honors</a>
+        <a href="#beyond-research">Beyond<span> Research</span></a>
       </nav>
-
       <header class="profile" id="about">
         <h1>Jiahao Xu</h1>
         <p>PhD student in <span class="nowrap">Computer Science</span> <span class="nowrap">at Virginia Tech</span></p>
@@ -53,36 +54,70 @@
 
       <aside class="places" aria-label="Places I’ve lived">
         <ol role="list">
-          <li data-transport="train">
-            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yellow-crane-tower"/></svg>
-            <div>Wuhan<small>, China</small> <span>1998–2016</span></div>
+          <li data-train="xian">
+            <button class="place-button" type="button" data-city="wuhan" aria-haspopup="dialog" aria-controls="travel-map">
+              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yellow-crane-tower"/></svg>
+              <span>Wuhan<small>, China</small> <span class="years">1998–2016</span></span>
+            </button>
           </li>
-          <li data-transport="train">
-            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#city-wall"/></svg>
-            <div>Xi’an<small>, China</small> <span>2016–2020</span></div>
+          <li data-train="wuhan">
+            <div class="exchange">
+              <button class="place-button" type="button" data-city="xian" aria-haspopup="dialog" aria-controls="travel-map">
+                <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#city-wall"/></svg>
+                <span>Xi’an<small>, China</small> <span class="years">2016–2020</span></span>
+              </button>
+              <button class="place-button" type="button" data-city="irvine" aria-haspopup="dialog" aria-controls="travel-map">
+                <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#irvine"/></svg>
+                <span>Irvine<small>, USA</small> <span class="years">2019</span></span>
+              </button>
+              <svg class="journey round-trip" viewBox="0 0 160 64" aria-hidden="true">
+                <g class="route">
+                  <path class="flight" d="M150 56 Q80 -24 10 56"/>
+                  <circle class="departure" cx="150" cy="56" r="3"/>
+                  <circle class="arrival" cx="10" cy="56" r="3"/>
+                  <use class="vehicle" href="/images/places.svg#plane"/>
+                </g>
+              </svg>
+            </div>
           </li>
-          <li data-transport="plane">
-            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yangtze-bridge"/></svg>
-            <div>Wuhan<small>, China</small> <span>2020–2021</span></div>
+          <li class="continues" data-train="beijing">
+            <button class="place-button" type="button" data-city="wuhan" aria-haspopup="dialog" aria-controls="travel-map">
+              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yangtze-bridge"/></svg>
+              <span>Wuhan<small>, China</small> <span class="years">2020–2021</span></span>
+            </button>
           </li>
-          <li data-transport="plane">
-            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#boston-skyline"/></svg>
-            <div>Boston<small>, USA</small> <span>2021–2023</span></div>
+          <li data-plane="boston">
+            <button class="place-button" type="button" data-city="beijing" aria-haspopup="dialog" aria-controls="travel-map">
+              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#temple-of-heaven"/></svg>
+              <span>Beijing<small>, China</small> <span class="years">2021</span></span>
+            </button>
+            <svg class="landing" aria-hidden="true"><use href="#connecting-train"/></svg>
+          </li>
+          <li data-plane="blacksburg">
+            <button class="place-button" type="button" data-city="boston" aria-haspopup="dialog" aria-controls="travel-map">
+              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#boston-skyline"/></svg>
+              <span>Boston<small>, USA</small> <span class="years">2021–2023</span></span>
+            </button>
           </li>
           <li>
-            <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#burruss-hall"/></svg>
-            <div>Blacksburg<small>, USA</small> <span>2023–present</span></div>
+            <button class="place-button" type="button" data-city="blacksburg" aria-haspopup="dialog" aria-controls="travel-map">
+              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#burruss-hall"/></svg>
+              <span>Blacksburg<small>, USA</small> <span class="years">2023–present</span></span>
+            </button>
           </li>
         </ol>
-        <svg class="journey" viewBox="0 0 64 120" aria-hidden="true">
-          <g class="rail">
-            <path d="M29 0V120M35 0V120"/>
-            <path d="M32 0V120" stroke-width="12" stroke-dasharray="1 5"/>
+        <svg class="journey" aria-hidden="true">
+          <g class="route">
+            <g class="rail">
+              <line x1="29" x2="29" y2="100%"/>
+              <line x1="35" x2="35" y2="100%"/>
+              <line x1="32" x2="32" y2="100%" stroke-width="12" stroke-dasharray="1 5"/>
+            </g>
+            <path class="flight"/>
+            <circle class="departure" cx="32" cy="4" r="3"/>
+            <circle class="arrival" cx="32" r="3"/>
+            <use class="vehicle"/>
           </g>
-          <path class="flight" d="M32 0C-8 36 72 84 32 120"/>
-          <circle class="departure" cx="32" cy="0" r="3"/>
-          <circle class="arrival" cx="32" cy="120" r="3"/>
-          <use class="vehicle"/>
         </svg>
       </aside>
 
@@ -96,7 +131,6 @@
             <div class="links">
               <a href="https://arxiv.org/pdf/2607.28853">PDF</a>
               <a href="/slides/svs/">Slides</a>
-              <a href="/images/summary-verification-teaser.png" data-figure="Summary Verification Space linking summary claims to supporting and contradicting source evidence">Figure</a>
             </div>
           </article>
           <article data-label="C1">
@@ -105,7 +139,6 @@
             <p class="venue">IEEE VIS 2026 <span>Short paper</span></p>
             <div class="links">
               <a href="https://arxiv.org/pdf/2606.28517">PDF</a>
-              <a href="/images/criterionsi-teaser.png" data-figure="CriterionSI inferring a clustering criterion from image drags and reprojecting images into groups">Figure</a>
             </div>
           </article>
           <article id="journal-articles" data-label="J1">
@@ -123,7 +156,6 @@
             <div class="links">
               <a href="https://arxiv.org/pdf/2610.27176">PDF</a>
               <a href="/slides/canvasobs/">Slides</a>
-              <a href="/images/canvasobs-teaser.png" data-figure="CanvasObs combining visual context with object identities, state, relations, and offscreen bounds for canvas editing">Figure</a>
             </div>
           </article>
           <article id="preprints" data-label="P1">
@@ -135,13 +167,55 @@
             </div>
           </article>
         </div>
-        <dialog class="figure-viewer" aria-labelledby="figure-title">
-          <form method="dialog">
-            <h3 id="figure-title"></h3>
-            <button type="submit" aria-label="Close figure" autofocus>×</button>
-          </form>
-          <img alt="">
-        </dialog>
+      </section>
+
+      <section id="activities" aria-labelledby="activities-title">
+        <h2 id="activities-title">Academic Activities</h2>
+        <dl class="activities">
+          <div>
+            <dt>Presentations</dt>
+            <dd>
+              <span><a href="/slides/svs/">Summary Verification</a> <span class="meta">· IEEE VIS</span></span>
+              <time datetime="2026">2026</time>
+            </dd>
+            <dd>
+              <span><a href="/slides/canvasobs/">CanvasObs</a> <span class="meta">· VISxGenAI Workshop at IEEE VIS</span></span>
+              <time datetime="2026">2026</time>
+            </dd>
+            <dd>
+              <span>LAS Symposium <span class="meta">· Presenter</span></span>
+              <time datetime="2026">2026</time>
+            </dd>
+          </div>
+          <div>
+            <dt>Mentoring</dt>
+            <dd>Mentor for junior PhD student Yang Liu at Virginia Tech</dd>
+          </div>
+          <div>
+            <dt>Teaching</dt>
+            <dd>
+              <span>Virginia Tech <span class="meta">· Teaching assistant</span></span>
+              <ul role="list">
+                <li>CS 5764 · Information Visualization</li>
+                <li>CS 3724 · Human–Computer Interaction</li>
+              </ul>
+            </dd>
+            <dd>
+              <span>Tufts University <span class="meta">· Teaching assistant</span></span>
+              <ul role="list">
+                <li>CS 178 · Visual Analytics</li>
+                <li>CS 170 · Computational Theory</li>
+                <li>CS 114 · Network Security</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Reviewing</dt>
+            <dd>ACM CHI <time datetime="2027">2027</time></dd>
+            <dd>IEEE VIS <span class="meta">2025, 2026</span></dd>
+            <dd>EuroVis <time datetime="2025">2025</time></dd>
+          </div>
+        </dl>
       </section>
 
       <section id="honors" aria-labelledby="honors-title">
@@ -161,10 +235,55 @@
         </ul>
       </section>
 
+      <section id="beyond-research" aria-labelledby="beyond-title">
+        <h2 id="beyond-title">Beyond Research</h2>
+        <section id="travel" aria-labelledby="travel-title">
+          <header>
+            <h3 id="travel-title">Travel Map</h3>
+            <div class="map-key"><span>Lived</span><span>Visited</span></div>
+          </header>
+          <button class="map-preview" type="button" aria-haspopup="dialog" aria-controls="travel-map" aria-label="Enlarge travel map">
+            <span class="pacific-chart" aria-hidden="true"></span>
+            <span class="map-visits" aria-hidden="true"></span>
+            <span class="map-expand">
+              <span>Enlarge map</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="6.5"/>
+                <path d="M13.5 13.5L18 18M5.5 8.5h6M8.5 5.5v6"/>
+              </svg>
+            </span>
+          </button>
+        </section>
+      </section>
+
       <footer class="page-footer">
         <span>© <span id="year">2026</span> Jiahao Xu</span>
         <a href="#about">Back to top ↑</a>
       </footer>
     </main>
+
+    <dialog id="travel-map" class="travel-map" aria-labelledby="map-title">
+      <div class="map-sheet">
+        <header>
+          <h2 id="map-title">Places I’ve been</h2>
+          <div class="map-key"><span>Lived</span><span>Visited</span></div>
+          <form method="dialog">
+            <button type="submit" aria-label="Close map" autofocus>×</button>
+          </form>
+        </header>
+        <div class="map-atlas" role="group" aria-label="Pacific-centered map">
+          <div class="pacific-chart" role="group" aria-label="Places I’ve lived">
+            <button class="map-city" type="button" data-city="xian"><span>Xi’an</span></button>
+            <button class="map-city" type="button" data-city="irvine"><span>Irvine</span></button>
+            <button class="map-city" type="button" data-city="wuhan"><span>Wuhan</span></button>
+            <button class="map-city" type="button" data-city="beijing"><span>Beijing</span></button>
+            <button class="map-city" type="button" data-city="boston"><span>Boston</span></button>
+            <button class="map-city" type="button" data-city="blacksburg"><span>Blacksburg</span></button>
+          </div>
+          <div class="map-visits" role="group" aria-label="Places I’ve visited"></div>
+        </div>
+        <div class="map-stops" role="group" aria-label="Places I’ve lived by year"></div>
+      </div>
+    </dialog>
   </body>
 </html>
