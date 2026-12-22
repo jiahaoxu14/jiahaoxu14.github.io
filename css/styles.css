@@ -134,27 +134,9 @@ button:hover {
   --visited: #275d61;
 }
 
-html:has(.home) {
-  --nav-height: clamp(3rem, 5vw, 3.75rem);
-  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
-}
-
-.home .page {
-  padding-top: 0;
-}
-
 .site-nav {
-  position: sticky;
-  top: 0;
   z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: stretch;
-  height: var(--nav-height);
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
 }
 
 .site-nav a {
@@ -166,7 +148,77 @@ html:has(.home) {
 
 .site-nav a[aria-current] {
   color: var(--accent);
-  box-shadow: 0 1px var(--accent);
+}
+
+@media screen and (width >= 60rem) and (height >= 23rem) {
+  html:has(.home) {
+    --nav-top: 5.5rem;
+    scroll-padding-top: var(--nav-top);
+  }
+
+  .home .page {
+    --side-space: max(15rem, (100% - var(--page-width)) / 2);
+    width: min(100% - var(--side-space) - var(--gutter), var(--page-width));
+    margin-left: var(--side-space);
+    padding-top: var(--nav-top);
+  }
+
+  .site-nav {
+    position: fixed;
+    top: var(--nav-top);
+    right: calc(100% - var(--side-space) + clamp(4rem, var(--side-space) / 4, 8rem));
+    display: grid;
+    gap: 0.25rem;
+    color: var(--muted);
+  }
+
+  .site-nav a {
+    min-height: 2.75rem;
+  }
+
+  .site-nav a::before {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    width: 1.375rem;
+    height: 1px;
+    margin-right: 0.625rem;
+    background: var(--line);
+    transform: scaleX(0.45);
+    transform-origin: right;
+  }
+
+  .site-nav a:is([aria-current], :hover, :focus-visible)::before {
+    background: currentColor;
+    transform: scaleX(1);
+  }
+}
+
+@media (width < 60rem), (height < 23rem) {
+  html:has(.home) {
+    --nav-height: clamp(3rem, 5vw, 3.75rem);
+    scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+  }
+
+  .home .page {
+    padding-top: 0;
+  }
+
+  .site-nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    height: var(--nav-height);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav a[aria-current] {
+    box-shadow: 0 1px var(--accent);
+  }
 }
 
 @media (max-width: 33rem) {
@@ -279,34 +331,65 @@ section {
 }
 
 .places {
-  --art: 7.5rem;
-  --city-offset: clamp(0rem, 15rem - 45vw, 3.75rem);
-  --track: calc(50% + var(--city-offset) + var(--art) / 2 + 1rem);
-  --vehicle-width: 2.25rem;
-  margin: var(--section-gap) auto 0;
+  --route-height: 3.25rem;
+  container-type: inline-size;
+  margin-top: 0.75rem;
+  /* Keep fading routes inside the new layout on resize, with room for focus rings. */
+  overflow: clip;
+  overflow-clip-margin: 0.5rem;
 }
 
 .places ol {
   display: grid;
-  grid-template-rows: 9rem 13rem;
-  grid-auto-rows: 9rem;
-  justify-items: center;
-  padding-inline: 1.25rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  row-gap: var(--route-height);
   list-style: none;
+  padding-top: var(--route-height);
+  text-align: center;
 }
 
 .places li {
   position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  width: min(100%, 15rem);
-  font-size: clamp(1rem, 5vw, 1.125rem);
-  text-align: center;
+  font-size: clamp(1rem, 2cqw, 1.1875rem);
 }
 
-.landing {
+/* The 2019 stay in Irvine falls within the Xi’an years. */
+.places .exchange {
+  grid-area: 2 / 2;
+  margin-top: 1rem;
+}
+
+.places .place-button > svg {
+  width: min(92%, 7.75rem);
+  margin-inline: auto;
+}
+
+.places small {
   display: none;
+}
+
+@container (width < 36rem) {
+  .places ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .places li {
+    font-size: clamp(0.875rem, 4.5cqw, 1.125rem);
+  }
+
+  .places li:nth-child(n + 5) {
+    grid-row: 3;
+  }
+
+  .places .place-button .years {
+    font-size: clamp(0.5625rem, 3cqw, 0.75rem);
+  }
+}
+
+@media (hover: none) {
+  .places {
+    --route-height: 1.5rem;
+  }
 }
 
 .place-button {
@@ -342,62 +425,43 @@ section {
   white-space: nowrap;
 }
 
-.places .place-button {
-  width: var(--art);
-}
-
-.places li > .place-button {
-  transform: translateX(var(--city-offset));
-}
-
-/* Xi’an stays on the Wuhan axis. Irvine occupies the slot to its left. */
-.exchange {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, var(--art));
-  transform: translateX(calc(var(--city-offset) - var(--art) / 2));
-}
-
-.exchange [data-city="irvine"] {
-  order: -1;
-}
-
 .places:has([data-city="irvine"]:is(:hover, :focus-visible)) :is([data-city="xian"], [data-city="irvine"]) .years,
 .map-stops:has([data-city="irvine"][aria-pressed="true"]) :is([data-city="xian"], [data-city="irvine"]) .years {
   color: var(--accent);
 }
 
-.journey,
-.landing {
+.journey {
   visibility: hidden;
   opacity: 0;
   position: absolute;
-  top: 50%;
-  left: var(--track);
-  transform: translateX(-50%);
-  height: 100%;
-  width: var(--vehicle-width);
+  bottom: 100%;
+  left: 50%;
+  width: 0;
+  height: var(--route-height);
   overflow: visible;
   color: var(--sun);
   pointer-events: none;
 }
 
-.round-trip {
-  top: auto;
-  bottom: calc(100% + 0.25rem);
-  left: 50%;
-  /* The arc spans 140 of 160 SVG units, between the two city centers. */
-  width: calc(50% * 160 / 140);
-  height: auto;
-  max-height: max(2.5rem, 10vh);
+.journey.reverse {
+  transform: scaleX(-1);
+  transform-origin: left;
 }
 
-.round-trip.returning {
-  transform: translateX(-50%) scaleX(-1);
+/* Pivot at the route baseline (y = 56 in the 80-unit viewBox). */
+.journey.vertical {
+  top: 100%;
+  bottom: auto;
+  transform-origin: 0 70%;
+  transform: translateY(-70%) rotate(90deg);
 }
 
-.journey.active,
-.continues:has(.active) + li .landing {
+.journey.vertical.reverse {
+  top: 0;
+  transform: translateY(-70%) rotate(90deg) scaleX(-1);
+}
+
+.journey.active {
   visibility: visible;
   opacity: 1;
 }
@@ -415,15 +479,14 @@ section {
   opacity: 0.6;
 }
 
-.route circle {
+.journey circle {
   fill: var(--paper);
   stroke: currentColor;
   stroke-width: 1.5;
 }
 
-.route .departure,
-.arrived .arrival,
-.continues:has(.arrived) + li .arrival {
+.journey .departure,
+.arrived .arrival {
   fill: currentColor;
 }
 
@@ -432,13 +495,11 @@ section {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .journey,
-  .landing {
+  .journey {
     transition: opacity 950ms ease-in-out, visibility 950ms;
   }
 
-  .journey.active,
-  .continues:has(.active) + li .landing {
+  .journey.active {
     transition: opacity 120ms ease-out;
   }
 }
@@ -469,118 +530,9 @@ section {
   }
 }
 
-/* Keep the article interactive between the two fixed city columns. */
-@media (min-width: 58rem) and (min-height: 26rem) {
-  .home .page {
-    width: min(100% - 23rem, var(--page-width));
-  }
-
-  .places {
-    --space: max(11.5rem, (100vw - var(--page-width)) / 2);
-    --column: min(var(--space), 20rem);
-    --art: clamp(7rem, 9vw, 10rem);
-    --city-offset: -1rem;
-    --vehicle-width: clamp(2.5rem, 3.1vw, 4rem);
-    position: fixed;
-    inset: 0.75rem 0;
-    max-width: calc(var(--page-width) + 40rem);
-    max-height: 76rem;
-    margin: auto;
-    pointer-events: none;
-  }
-
-  .places ol {
-    grid-template-columns: repeat(2, var(--column));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    grid-auto-flow: column;
-    justify-content: space-between;
-    height: 100%;
-    padding: 0;
-  }
-
-  .places li {
-    --track: calc(50% + var(--city-offset) + var(--art) / 2 + 0.625rem);
-    width: 100%;
-    font-size: clamp(1rem, min(1.4vw, 2.25vh), 1.1875rem);
-  }
-
-  /* Make room for Irvine on smaller screens without moving the article. */
-  .places li[data-train] {
-    --art: min(10rem, (var(--space) - 3rem) / 2);
-    --city-offset: max(-1rem, 1.5 * var(--art) + 0.5rem - var(--space) / 2);
-    --track: min(100% - 2.25rem, 50% + var(--city-offset) + var(--art) / 2 + 0.625rem);
-    font-size: clamp(1rem, var(--column) / 15, 1.1875rem);
-  }
-
-  .places .place-button {
-    pointer-events: auto;
-  }
-
-  .places .place-button > svg {
-    max-height: clamp(2.5rem, 10dvh - 1rem, 5.625rem);
-  }
-
-  /* Read down the left column, then up the right from Beijing. */
-  .places li:has(.landing) {
-    grid-area: 3 / 2;
-  }
-
-  .places li:last-child {
-    grid-area: 1 / 2;
-  }
-
-  .places li[data-plane] > .journey {
-    transform-origin: top;
-    transform: translateX(-50%) scaleY(-1);
-  }
-
-  /* The train leaves below Wuhan and arrives from below Beijing. */
-  .continues .journey {
-    mask-image: linear-gradient(black 38%, transparent 50%);
-  }
-
-  .places .landing {
-    display: block;
-    transform: translateX(-50%) scaleY(-1);
-    mask-image: linear-gradient(transparent 50%, black 62%);
-  }
-
+@media (min-width: 58rem) {
   #publications {
     margin-top: 4.75rem;
-  }
-
-  .home .papers article::before {
-    right: calc(100% + 0.5rem);
-  }
-}
-
-@media (min-width: 58rem) and (max-width: 89rem) and (min-height: 26rem) {
-  .places {
-    --art: 6.5rem;
-    --vehicle-width: 2.125rem;
-  }
-
-  .places li {
-    font-size: 1rem;
-  }
-
-  .places li[data-train] small {
-    display: none;
-  }
-
-  .places li[data-train] .years {
-    font-size: 0.6875rem;
-  }
-}
-
-@media (min-width: 58rem) and (max-height: 32rem) {
-  .places .place-button > svg {
-    margin-bottom: 0.25rem;
-  }
-
-  .places .years {
-    margin-top: 0;
-    font-size: 0.6875rem;
   }
 }
 
@@ -897,6 +849,13 @@ html:has(.travel-map[open]) {
   --label-y: 2.35cqw;
 }
 
+@container (width >= 52rem) {
+  /* Leave the Raleigh and Charlotte leader lines clear of Blacksburg. */
+  .map-city[data-city="blacksburg"] {
+    --label-x: 9.2cqw;
+  }
+}
+
 .map-city span {
   position: absolute;
   left: calc(50% + var(--label-x));
@@ -1044,6 +1003,7 @@ html:has(.travel-map[open]) {
   .map-visits > *::before {
     top: var(--y);
     left: var(--x);
+    width: clamp(0.2rem, 1cqw, 0.26rem);
     transform: translate(-50%, -50%) rotate(var(--angle)) translateX(calc(var(--ring-shift, 0px) * 1.5));
   }
 

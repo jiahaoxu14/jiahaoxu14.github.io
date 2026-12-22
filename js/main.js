@@ -47,9 +47,21 @@ function ease(t) {
   return t * t * (3 - 2 * t);
 }
 
-function bindJourney(origin, target, journey, reducedMotion, duration, prepare) {
-  let frame;
+function connectJourney(origin, target, mode, journey, reducedMotion) {
+  const vehicle = journey.querySelector(".vehicle");
+  const flight = journey.querySelector(".flight");
+  const rail = journey.querySelector(".rail");
+  const arrival = journey.querySelector(".arrival");
+  if (!vehicle || !flight || !rail || !arrival) return;
 
+  const byRail = mode === "train";
+  const duration = byRail ? 1500 : 1800;
+  if (byRail) flight.remove();
+  else rail.remove();
+  vehicle.setAttribute("href", "/images/places.svg#" + mode);
+  origin.after(journey);
+
+  let frame;
   function fadeOut() {
     cancelAnimationFrame(frame);
     journey.classList.remove("active");
@@ -59,11 +71,37 @@ function bindJourney(origin, target, journey, reducedMotion, duration, prepare) 
   function travel(event) {
     if (event.pointerType === "touch") return;
     cancelAnimationFrame(frame);
-    const { position, still = 0.5 } = prepare();
+
+    const from = origin.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const dx = to.left + to.width / 2 - from.left - from.width / 2;
+    const vertical = Math.abs(dx) < 1;
+    // Flights between stacked cities use only the gap between their buttons.
+    const distance = vertical ? (to.top > from.top ? to.top - from.bottom : to.bottom - from.top) : dx;
+    journey.classList.toggle("vertical", vertical);
+    journey.classList.toggle("reverse", distance < 0);
+    journey.style.bottom = vertical ? "" : `calc(100% - ${to.top - from.top}px)`;
+    journey.style.width = Math.abs(distance) + "px";
+    // The bounding rectangle swaps width and height for rotated flights.
+    const width = Math.abs(distance) * 80 / parseFloat(getComputedStyle(journey).height);
+    journey.setAttribute("viewBox", `0 0 ${width} 80`);
+    arrival.setAttribute("cx", width - 4);
+    if (!byRail) {
+      flight.setAttribute("d", `M4 56 Q${width / 2} -18 ${width - 4} 56`);
+    }
+
+    function position(progress) {
+      if (byRail) {
+        vehicle.setAttribute("transform", `translate(${35 + (width - 70) * progress} 56) rotate(-90)`);
+      } else {
+        positionPlane(flight, vehicle, progress);
+      }
+    }
+
     journey.classList.remove("arrived");
     journey.classList.add("active");
     if (reducedMotion.matches) {
-      position(still);
+      position(0.5);
       target.classList.add("destination");
       return;
     }
@@ -88,87 +126,21 @@ function bindJourney(origin, target, journey, reducedMotion, duration, prepare) 
   reducedMotion.addEventListener("change", fadeOut);
 }
 
-function connectExchange(places, reducedMotion) {
-  const xian = places.querySelector('[data-city="xian"]');
-  const irvine = places.querySelector('[data-city="irvine"]');
-  const trip = places.querySelector(".round-trip");
-  const path = trip?.querySelector(".flight");
-  const plane = trip?.querySelector(".vehicle");
-  if (!xian || !irvine || !path || !plane) return;
-
-  // Reuse one arc. The return flight starts only when Irvine is hovered.
-  for (const [from, to] of [[xian, irvine], [irvine, xian]]) {
-    bindJourney(from, to, trip, reducedMotion, 1100, () => {
-      trip.classList.toggle("returning", from === irvine);
-      return { position: (progress) => positionPlane(path, plane, progress) };
-    });
-  }
-}
-
-function connectJourney(stop, destination, mode, journey, reducedMotion) {
-  const origin = stop.querySelector(".place-button");
-  const target = destination.querySelector(".place-button");
-  const vehicle = journey.querySelector(".vehicle");
-  const flight = journey.querySelector(".flight");
-  const rail = journey.querySelector(".rail");
-  const route = journey.querySelector(".route");
-  const arrival = journey.querySelector(".arrival");
-  if (!origin || !target || !route || !vehicle || !flight || !rail || !arrival) return;
-
-  const byRail = mode === "train";
-  const landing = destination.querySelector(".landing");
-  const duration = byRail ? 1500 : 1800;
-  if (byRail) flight.remove();
-  else rail.remove();
-  if (landing) route.id = "connecting-train";
-  journey.dataset.mode = mode;
-  vehicle.setAttribute("href", "/images/places.svg#" + mode);
-  stop.append(journey);
-
-  bindJourney(origin, target, journey, reducedMotion, duration, () => {
-    const from = stop.getBoundingClientRect();
-    const to = destination.getBoundingClientRect();
-    const gap = to.top + to.height / 2 - from.top - from.height / 2;
-    const acrossColumns = landing && to.left >= from.right;
-    const pixels = acrossColumns ? to.height : Math.abs(gap);
-    journey.style.height = pixels + "px";
-    const height = pixels * 64 / journey.getBoundingClientRect().width;
-    const viewBox = `0 0 64 ${height}`;
-    journey.setAttribute("viewBox", viewBox);
-    if (landing) landing.setAttribute("viewBox", viewBox);
-    arrival.setAttribute("cy", height - 4);
-    if (!byRail) {
-      flight.setAttribute("d", `M32 4C60 ${0.3 * height} 4 ${0.7 * height} 32 ${height - 4}`);
-    }
-
-    function position(progress) {
-      if (byRail) {
-        vehicle.setAttribute("transform", `translate(32 ${35 + (height - 70) * progress})`);
-      } else {
-        positionPlane(flight, vehicle, progress);
-      }
-    }
-
-    return { position, still: acrossColumns ? 0.25 : 0.5 };
-  });
-}
-
 const places = document.querySelector(".places");
 const route = places?.querySelector(":scope > .journey");
 if (route) {
   route.remove();
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  connectExchange(places, reducedMotion);
-  const stops = [...places.querySelectorAll("li")];
-  stops.forEach((stop, index) => {
-    const mode = stop.dataset.train ? "train" : "plane";
-    const city = stop.dataset[mode];
-    if (!city) return;
-    // Find the next stay, so the Xi’an train ends at the second Wuhan.
-    const destination = stops.slice(index + 1).find((row) =>
-      row.querySelector(".place-button")?.dataset.city === city
-    );
-    if (destination) connectJourney(stop, destination, mode, route.cloneNode(true), reducedMotion);
+  const stops = [...places.querySelectorAll(".place-button")];
+  stops.forEach((origin, index) => {
+    for (const mode of ["train", "plane"]) {
+      const city = origin.parentElement.dataset[mode];
+      if (!city) continue;
+      // Prefer the next stay (second Wuhan), then look back for Irvine → Xi’an.
+      const matches = (stop) => stop.dataset.city === city;
+      const target = stops.slice(index + 1).find(matches) || stops.find(matches);
+      if (target) connectJourney(origin, target, mode, route.cloneNode(true), reducedMotion);
+    }
   });
 }
 
@@ -193,10 +165,14 @@ const visitedPlaces = [
   ["San Diego", 825.3, 266.9, 795, 311, 10],
   ["Yellowstone", 845.4, 188.6, 875, 185],
   ["Grand Teton", 845.3, 197, 875, 211],
-  ["Tampa", 1008.9, 274, 979, 305],
-  ["Orlando", 1013.3, 269.6, 1051, 307],
-  ["Cancún", 999.4, 319, 1051, 333],
-  ["Tulum", 998, 325.3, 1051, 357]
+  ["Washington, D.C.", 1014.9, 202.4, 1051, 185],
+  ["Raleigh", 1013, 222.9, 1051, 278, 9],
+  ["Charlotte", 1003.1, 228.2, 1051, 302, 4],
+  ["Atlanta", 988.1, 240.1, 970, 288],
+  ["Tampa", 1008.9, 274, 970, 313],
+  ["Orlando", 1013.3, 269.6, 1051, 326],
+  ["Cancún", 999.4, 319, 1051, 350],
+  ["Tulum", 998, 325.3, 1051, 374]
 ];
 
 function addVisitedPlaces(group, interactive = true) {

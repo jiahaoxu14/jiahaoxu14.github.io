@@ -10,8 +10,8 @@
     <title>Jiahao Xu — Visualization &amp; Human-AI Interaction</title>
     <link rel="canonical" href="https://jiahaox.com/">
     <link rel="icon" href="/images/icon.png">
-    <link rel="stylesheet" href="/css/styles.css?v=20261222-pins">
-    <script src="/js/main.js?v=20261222-pins" defer></script>
+    <link rel="stylesheet" href="/css/styles.css?v=20261222-east-coast">
+    <script src="/js/main.js?v=20261222-east-coast" defer></script>
   </head>
   <body class="home">
     <a class="skip-link" href="#publications">Skip to publications</a>
@@ -51,75 +51,6 @@
           I also explore how AI agents interpret and act in shared visual workspaces.
         </p>
       </div>
-
-      <aside class="places" aria-label="Places I’ve lived">
-        <ol role="list">
-          <li data-train="xian">
-            <button class="place-button" type="button" data-city="wuhan" aria-haspopup="dialog" aria-controls="travel-map">
-              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yellow-crane-tower"/></svg>
-              <span>Wuhan<small>, China</small> <span class="years">1998–2016</span></span>
-            </button>
-          </li>
-          <li data-train="wuhan">
-            <div class="exchange">
-              <button class="place-button" type="button" data-city="xian" aria-haspopup="dialog" aria-controls="travel-map">
-                <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#city-wall"/></svg>
-                <span>Xi’an<small>, China</small> <span class="years">2016–2020</span></span>
-              </button>
-              <button class="place-button" type="button" data-city="irvine" aria-haspopup="dialog" aria-controls="travel-map">
-                <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#irvine"/></svg>
-                <span>Irvine<small>, USA</small> <span class="years">2019</span></span>
-              </button>
-              <svg class="journey round-trip" viewBox="0 0 160 64" aria-hidden="true">
-                <g class="route">
-                  <path class="flight" d="M150 56 Q80 -24 10 56"/>
-                  <circle class="departure" cx="150" cy="56" r="3"/>
-                  <circle class="arrival" cx="10" cy="56" r="3"/>
-                  <use class="vehicle" href="/images/places.svg#plane"/>
-                </g>
-              </svg>
-            </div>
-          </li>
-          <li class="continues" data-train="beijing">
-            <button class="place-button" type="button" data-city="wuhan" aria-haspopup="dialog" aria-controls="travel-map">
-              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yangtze-bridge"/></svg>
-              <span>Wuhan<small>, China</small> <span class="years">2020–2021</span></span>
-            </button>
-          </li>
-          <li data-plane="boston">
-            <button class="place-button" type="button" data-city="beijing" aria-haspopup="dialog" aria-controls="travel-map">
-              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#temple-of-heaven"/></svg>
-              <span>Beijing<small>, China</small> <span class="years">2021</span></span>
-            </button>
-            <svg class="landing" aria-hidden="true"><use href="#connecting-train"/></svg>
-          </li>
-          <li data-plane="blacksburg">
-            <button class="place-button" type="button" data-city="boston" aria-haspopup="dialog" aria-controls="travel-map">
-              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#boston-skyline"/></svg>
-              <span>Boston<small>, USA</small> <span class="years">2021–2023</span></span>
-            </button>
-          </li>
-          <li>
-            <button class="place-button" type="button" data-city="blacksburg" aria-haspopup="dialog" aria-controls="travel-map">
-              <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#burruss-hall"/></svg>
-              <span>Blacksburg<small>, USA</small> <span class="years">2023–present</span></span>
-            </button>
-          </li>
-        </ol>
-        <svg class="journey" aria-hidden="true">
-          <g class="route">
-            <g class="rail">
-              <line x1="29" x2="29" y2="100%"/>
-              <line x1="35" x2="35" y2="100%"/>
-              <line x1="32" x2="32" y2="100%" stroke-width="12" stroke-dasharray="1 5"/>
-            </g>
-            <path class="flight"/>
-            <circle class="departure" cx="32" cy="4" r="3"/>
-            <circle class="arrival" cx="32" r="3"/>
-            <use class="vehicle"/>
-          </g>
-        </svg>
-      </aside>
 
       <section id="publications" aria-labelledby="publications-title">
         <h2 id="publications-title">Publications</h2>
@@ -253,6 +184,63 @@
               </svg>
             </span>
           </button>
+          <aside class="places" aria-label="Places I’ve lived">
+            <ol role="list">
+              <li data-train="xian">
+                <button class="place-button" type="button" data-city="wuhan" aria-haspopup="dialog" aria-controls="travel-map">
+                  <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yellow-crane-tower"/></svg>
+                  <span>Wuhan<small>, China</small> <span class="years">1998–2016</span></span>
+                </button>
+              </li>
+              <li data-train="wuhan" data-plane="irvine">
+                <button class="place-button" type="button" data-city="xian" aria-haspopup="dialog" aria-controls="travel-map">
+                  <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#city-wall"/></svg>
+                  <span>Xi’an<small>, China</small> <span class="years">2016–2020</span></span>
+                </button>
+              </li>
+              <li class="exchange" data-plane="xian">
+                <button class="place-button" type="button" data-city="irvine" aria-haspopup="dialog" aria-controls="travel-map">
+                  <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#irvine"/></svg>
+                  <span>Irvine<small>, USA</small> <span class="years">2019</span></span>
+                </button>
+              </li>
+              <li data-train="beijing">
+                <button class="place-button" type="button" data-city="wuhan" aria-haspopup="dialog" aria-controls="travel-map">
+                  <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#yangtze-bridge"/></svg>
+                  <span>Wuhan<small>, China</small> <span class="years">2020–2021</span></span>
+                </button>
+              </li>
+              <li data-plane="boston">
+                <button class="place-button" type="button" data-city="beijing" aria-haspopup="dialog" aria-controls="travel-map">
+                  <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#temple-of-heaven"/></svg>
+                  <span>Beijing<small>, China</small> <span class="years">2021</span></span>
+                </button>
+              </li>
+              <li data-plane="blacksburg">
+                <button class="place-button" type="button" data-city="boston" aria-haspopup="dialog" aria-controls="travel-map">
+                  <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#boston-skyline"/></svg>
+                  <span>Boston<small>, USA</small> <span class="years">2021–2023</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="place-button" type="button" data-city="blacksburg" aria-haspopup="dialog" aria-controls="travel-map">
+                  <svg viewBox="0 0 160 90" aria-hidden="true"><use href="/images/places.svg#burruss-hall"/></svg>
+                  <span>Blacksburg<small>, USA</small> <span class="years">2023–present</span></span>
+                </button>
+              </li>
+            </ol>
+            <svg class="journey" aria-hidden="true">
+              <g class="rail">
+                <line y1="53" y2="53" x2="100%"/>
+                <line y1="59" y2="59" x2="100%"/>
+                <line y1="56" y2="56" x2="100%" stroke-width="12" stroke-dasharray="1 5"/>
+              </g>
+              <path class="flight"/>
+              <circle class="departure" cx="4" cy="56" r="3"/>
+              <circle class="arrival" cy="56" r="3"/>
+              <use class="vehicle"/>
+            </svg>
+          </aside>
         </section>
       </section>
 
